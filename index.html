@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mellow & Crumb Café | Specialty Pastel Coffee & Artisanal Bakery</title>
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Google Fonts: Fraunces (Display Serif) & Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+      :root{
+      --bg-vanilla: #FFFBF7;
+      --bg-oat: #F6EFE6;
+      --pastel-blush: #FADCE2;
+      --pastel-blush-dark: #E8B4BF;
+      --pastel-sage: #DCEAD9;
+      --pastel-sage-dark: #B5CEB0;
+      --pastel-lavender: #E8E0F5;
+      --pastel-lavender-dark: #C8BBE3;
+      --pastel-peach: #FCE5D4;
+      --text-espresso: #3A2E2A;      
+      --text-mocha: #5E4E48;          
+      --accent-rosewood: #8A4F5D;     
+      --accent-forest: #3E6347;      
+      --border-soft: rgba(58, 46, 42, 0.12);
+      --shadow-soft: 0 10px 28px rgba(58, 46, 42, 0.06);
+      --shadow-hover: 0 16px 36px rgba(58, 46, 42, 0.11);
+      --radius-lg: 1.25rem;
+      --radius-xl: 1.75rem;
+    }
+
+    body {
+      background-color: var(--bg-vanilla);
+      color: var(--text-espresso);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Fraunces', Georgia, serif;
+      color: var(--text-espresso);
+      letter-spacing: -0.015em;
+    }
+
+    .bg-vanilla { background-color: var(--bg-vanilla) !important; }
+    .bg-oat { background-color: var(--bg-oat) !important; }
+    .bg-blush { background-color: var(--pastel-blush) !important; }
+    .bg-sage { background-color: var(--pastel-sage) !important; }
+    .bg-lavender { background-color: var(--pastel-lavender) !important; }
+    .bg-peach { background-color: var(--pastel-peach) !important; }
+    .text-espresso { color: var(--text-espresso) !important; }
+    .text-mocha { color: var(--text-mocha) !important; }
+
+    .navbar-pastel {
+      background-color: rgba(255, 251, 247, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      padding-top: 0.85rem;
+      padding-bottom: 0.85rem;
+    }
+
+    .brand-logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--pastel-blush), var(--pastel-lavender));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-espresso);
+      font-size: 1.2rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .nav-link-custom {
+      color: var(--text-espresso) !important;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.95rem !important;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .nav-link-custom:hover {
+      background-color: var(--bg-oat);
+    }
+
+    .nav-link-custom.active {
+      background-color: var(--pastel-blush);
+      color: var(--text-espresso) !important;
+      box-shadow: inset 0 0 0 1px rgba(58, 46, 42, 0.14);
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      flex: 1;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn-espresso {
+      background-color: var(--text-espresso);
+      color: #FFFBF7;
+      border: none;
+      border-radius: 999px;
+      padding: 0.7rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .btn-espresso:hover {
+      background-color: #241C19;
+      color: #FFFBF7;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(58, 46, 42, 0.2);
+    }
+
+    .btn-pastel-blush {
+      background-color: var(--pastel-blush);
+      color: var(--text-espresso);
+      border: 1px solid rgba(58, 46, 42, 0.15);
+      border-radius: 999px;
+      padding: 0.7rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .btn-pastel-blush:hover {
+      background-color: var(--pastel-blush-dark);
+      color: var(--text-espresso);
+      transform: translateY(-2px);
+    }
+
+    .btn-pastel-sage {
+      background-color: var(--pastel-sage);
+      color: var(--text-espresso);
+      border: 1px solid rgba(58, 46, 42, 0.15);
+      border-radius: 999px;
+      padding: 0.6rem 1.25rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pastel-sage:hover {
+      background-color: var(--pastel-sage-dark);
+      color: var(--text-espresso);
+    }
+
+    .cafe-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+
+    .cafe-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-img-wrapper {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-oat);
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .cafe-card:hover .card-img-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .tag-hot { background-color: var(--pastel-peach); color: #6B3219; }
+    .tag-cold { background-color: #DCEEF8; color: #1E4963; }
+    .tag-df { background-color: var(--pastel-sage); color: #244D2E; }
+    .tag-category { background-color: var(--pastel-lavender); color: #3D2B5E; }
+
+    .hero-wrapper {
+      background: linear-gradient(135deg, var(--pastel-blush) 0%, var(--bg-oat) 52%, var(--pastel-sage) 100%);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(45px);
+      opacity: 0.65;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border-soft);
+      background-color: #FFFFFF;
+      color: var(--text-espresso);
+      border-radius: 999px;
+      padding: 0.45rem 1.05rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip:hover {
+      background-color: var(--bg-oat);
+    }
+
+    .filter-chip.active {
+      background-color: var(--text-espresso);
+      color: #FFFBF7;
+      border-color: var(--text-espresso);
+    }
+
+    .gallery-item {
+      cursor: pointer;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(42, 31, 28, 0.85) 0%, rgba(42, 31, 28, 0.1) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.25rem;
+      color: #FFFBF7;
+      transition: opacity 0.3s ease;
+    }
+
+    .flavor-meter {
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--bg-oat);
+      overflow: hidden;
+    }
+
+    .flavor-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    .floating-tray-btn {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1030;
+      background-color: var(--text-espresso);
+      color: #FFFBF7;
+      border-radius: 999px;
+      padding: 0.85rem 1.35rem;
+      box-shadow: 0 12px 30px rgba(58, 46, 42, 0.28);
+      border: 2px solid var(--pastel-blush);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: transform 0.2s ease;
+    }
+
+    .floating-tray-btn:hover {
+      transform: scale(1.04);
+      color: #FFFBF7;
+    }
+
+    .form-control-pastel, .form-select-pastel {
+      background-color: #FFFFFF;
+      border: 1.5px solid rgba(58, 46, 42, 0.18);
+      border-radius: 0.85rem;
+      color: var(--text-espresso);
+      padding: 0.65rem 1rem;
+    }
+
+    .form-control-pastel:focus, .form-select-pastel:focus {
+      border-color: var(--accent-rosewood);
+      box-shadow: 0 0 0 0.25rem rgba(250, 220, 226, 0.65);
+    }
+
+    footer.footer-pastel {
+      background-color: var(--bg-oat);
+      border-top: 1px solid var(--border-soft);
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-pastel" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-espresso" href="#home" data-route="home">
+          <span class="brand-logo-badge" aria-hidden="true"><i class="bi bi-cup-hot-fill"></i></span>
+          <span class="font-serif fs-4">Mellow &amp; Crumb</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button class="btn btn-pastel-blush btn-sm d-flex align-items-center gap-2 px-3 py-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#orderEstimatorOffcanvas" aria-controls="orderEstimatorOffcanvas">
+            <i class="bi bi-bag-heart-fill"></i>
+            <span class="d-none d-sm-inline">Order Tally</span>
+            <span class="badge rounded-pill bg-dark text-white" id="nav-tray-count">0</span>
+          </button>
+
+          <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2 justify-content-center" id="mainNavbar">
+          <ul class="navbar-nav gap-1 my-2 my-lg-0">
+            <li class="nav-item"><a class="nav-link nav-link-custom active" data-route="home" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" data-route="menu" href="#menu">Menu</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" data-route="gallery" href="#gallery">Ambiance</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" data-route="guide" href="#guide">Coffee Guide</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" data-route="about" href="#about">About Us</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" data-route="contact" href="#contact">Contact &amp; Visit</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4 py-md-5">
+
+    <section id="page-home" class="page-section active" aria-labelledby="home-hero-heading">
+      <!-- Hero Banner -->
+      <div class="hero-wrapper p-4 p-md-5 mb-5">
+        <div class="hero-blob bg-blush" style="width: 280px; height: 280px; top: -60px; left: -40px;"></div>
+        <div class="hero-blob bg-lavender" style="width: 260px; height: 260px; bottom: -50px; right: 15%;"></div>
+
+        <div class="row align-items-center g-4 position-relative" style="z-index: 1;">
+          <div class="col-lg-6">
+            <span class="badge rounded-pill bg-white text-espresso border px-3 py-2 mb-3 fw-semibold shadow-sm">
+              <i class="bi bi-stars text-warning me-1"></i> Small-Batch Roastery &amp; Pastel Bakery
+            </span>
+            <h1 id="home-hero-heading" class="display-4 fw-bold mb-3">
+              Slow Mornings, Soft Pastels &amp; Velvety Sips.
+            </h1>
+            <p class="lead text-mocha mb-4">
+              Welcome to <strong>Mellow &amp; Crumb Café</strong>—a sunlit corner where ethically sourced single-origin espresso meets house-made botanical syrups and warm French-inspired pastries.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <button class="btn btn-espresso px-4 py-3" onclick="navigateTo('menu')">
+                <i class="bi bi-cup-straw me-2"></i>Explore Full Menu
+              </button>
+              <button class="btn btn-pastel-blush px-4 py-3" onclick="navigateTo('contact')">
+                <i class="bi bi-calendar2-heart me-2"></i>Plan Your Visit
+              </button>
+            </div>
+
+            <div class="row g-3 mt-4 pt-2">
+              <div class="col-4">
+                <div class="fw-bold fs-4 font-serif">100%</div>
+                <div class="small text-mocha">Specialty Arabica</div>
+              </div>
+              <div class="col-4">
+                <div class="fw-bold fs-4 font-serif">12+</div>
+                <div class="small text-mocha">Dairy-Free Options</div>
+              </div>
+              <div class="col-4">
+                <div class="fw-bold fs-4 font-serif">7 AM</div>
+                <div class="small text-mocha">Fresh Bakes Daily</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="position-relative">
+              <img 
+                src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" 
+                alt="Sunlit pastel coffee shop interior with wooden tables, fresh pastries, and latte art"
+                class="img-fluid rounded-4 shadow-lg w-100"
+                style="aspect-ratio: 4/3; object-fit: cover;"
+                onerror="this.src='https://placehold.co/800x600/FADCE2/3A2E2A?text=Mellow+%26+Crumb+Cafe'"
+              >
+              <div class="bg-white rounded-4 p-3 shadow-sm border position-absolute bottom-0 start-0 m-3 d-none d-sm-flex align-items-center gap-3">
+                <div class="bg-sage rounded-3 p-2 fs-4"><i class="bi bi-flower1"></i></div>
+                <div>
+                  <div class="fw-bold small">Spring Bloom Special</div>
+                  <div class="text-mocha" style="font-size: 0.8rem;">Iced Strawberry Matcha Cloud • ₱195</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-2">
+          <div>
+            <span class="text-uppercase fw-bold small text-mocha tracking-wider">Barista Favorites</span>
+            <h2 class="h1 mb-0">Signature Drinks &amp; Crumb Pairings</h2>
+          </div>
+          <button class="btn btn-outline-dark rounded-pill btn-sm px-3 align-self-start" onclick="navigateTo('menu')">
+            View All 15+ Items <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+
+        <div class="row g-4" id="home-signature-grid">
+        
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <div class="text-center max-w-2xl mx-auto mb-4">
+          <span class="badge bg-lavender text-espresso rounded-pill px-3 py-2 mb-2">Sweet Perks</span>
+          <h2 class="h1">Current Café Promos &amp; Bundles</h2>
+          <p class="text-mocha">Treat yourself or bring a study buddy with our daily pastel pairings.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="p-4 rounded-4 bg-blush border h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge bg-white text-espresso rounded-pill px-3 py-1">Weekdays 7AM–10AM</span>
+                  <i class="bi bi-sunrise fs-3"></i>
+                </div>
+                <h3 class="h4 fw-bold">Pastel Morning Duo</h3>
+                <p class="text-mocha small">Any 12oz Hot Espresso drink paired with a freshly baked Butter Croissant or Cardamom Knot.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top border-dark border-opacity-10">
+                <div>
+                  <span class="text-decoration-line-through text-mocha small me-2">₱285</span>
+                  <span class="fw-bold fs-5">₱230</span>
+                </div>
+                <button class="btn btn-espresso btn-sm" onclick="addPromoBundle('Pastel Morning Duo', 230)">Add Bundle</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="p-4 rounded-4 bg-sage border h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge bg-white text-espresso rounded-pill px-3 py-1">Eco-Friendly Perk</span>
+                  <i class="bi bi-recycle fs-3"></i>
+                </div>
+                <h3 class="h4 fw-bold">Bring Your Own Tumbler</h3>
+                <p class="text-mocha small">Bring any reusable cup or tumbler and enjoy ₱20 off any iced or hot handcrafted beverage—every single day.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top border-dark border-opacity-10">
+                <span class="fw-bold fs-6">₱20 Instant Discount</span>
+                <button class="btn btn-pastel-blush btn-sm" onclick="navigateTo('menu')">Browse Drinks</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="p-4 rounded-4 bg-lavender border h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge bg-white text-espresso rounded-pill px-3 py-1">Afternoon Tea</span>
+                  <i class="bi bi-cake2 fs-3"></i>
+                </div>
+                <h3 class="h4 fw-bold">Bestie Matcha &amp; Tart Set</h3>
+                <p class="text-mocha small">Two Iced Ceremonial Matcha Lattes (Oat or Dairy) plus two slices of Strawberry Pistachio Tart.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top border-dark border-opacity-10">
+                <div>
+                  <span class="text-decoration-line-through text-mocha small me-2">₱720</span>
+                  <span class="fw-bold fs-5">₱599</span>
+                </div>
+                <button class="btn btn-espresso btn-sm" onclick="addPromoBundle('Bestie Matcha & Tart Set', 599)">Add Bundle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-menu" class="page-section" aria-labelledby="menu-page-heading">
+      <div class="p-4 p-md-5 rounded-4 bg-oat border mb-4">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <span class="badge bg-blush text-espresso rounded-pill px-3 py-2 mb-2">Handcrafted &amp; Freshly Baked</span>
+            <h1 id="menu-page-heading" class="display-5 fw-bold mb-2">Our Café Menu</h1>
+            <p class="text-mocha mb-0">Filter by category, temperature, or dairy-free preferences, and add items to your Order Tally to preview your café bill before visiting.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <button class="btn btn-espresso" type="button" data-bs-toggle="offcanvas" data-bs-target="#orderEstimatorOffcanvas">
+              <i class="bi bi-calculator me-2"></i>Open Order Estimator (<span id="menu-header-count">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-3 p-md-4 rounded-4 border shadow-sm mb-4">
+        <div class="row g-3 align-items-center mb-3">
+  
+          <div class="col-md-6 col-lg-5">
+            <label for="menu-search" class="form-label small fw-bold text-mocha mb-1">Search Drinks or Pastries</label>
+            <div class="input-group">
+              <span class="input-group-text bg-vanilla border-end-0 rounded-start-pill"><i class="bi bi-search"></i></span>
+              <input type="text" id="menu-search" class="form-control form-control-pastel border-start-0 rounded-end-pill" placeholder="e.g. Matcha, Oat, Croissant, Lavender...">
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <label class="form-label small fw-bold text-mocha mb-1 d-block">Category</label>
+            <div class="d-flex flex-wrap gap-1" id="category-filters" role="group" aria-label="Filter by menu category">
+              <button type="button" class="filter-chip active" data-category="All">All</button>
+              <button type="button" class="filter-chip" data-category="Coffee">Coffee</button>
+              <button type="button" class="filter-chip" data-category="Non-Coffee">Non-Coffee</button>
+              <button type="button" class="filter-chip" data-category="Pastries">Pastries</button>
+            </div>
+          </div>
+    
+          <div class="col-md-12 col-lg-3">
+            <label for="menu-sort" class="form-label small fw-bold text-mocha mb-1">Sort By</label>
+            <select id="menu-sort" class="form-select form-select-pastel rounded-pill">
+              <option value="featured">Featured Favorites</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top">
+          <div class="d-flex flex-wrap align-items-center gap-2" id="tag-filters" role="group" aria-label="Filter by dietary or temperature tag">
+            <span class="small fw-bold text-mocha me-1">Quick Tags:</span>
+            <button type="button" class="filter-chip active" data-tag="All">All Items</button>
+            <button type="button" class="filter-chip" data-tag="Hot"><i class="bi bi-fire text-danger me-1"></i>Hot</button>
+            <button type="button" class="filter-chip" data-tag="Cold"><i class="bi bi-snow text-primary me-1"></i>Cold</button>
+            <button type="button" class="filter-chip" data-tag="Dairy-Free"><i class="bi bi-leaf text-success me-1"></i>Dairy-Free</button>
+          </div>
+
+          <button type="button" id="reset-filters-btn" class="btn btn-link btn-sm text-espresso fw-semibold text-decoration-none">
+            <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <p class="small text-mocha mb-0" id="menu-results-count">Showing all menu items</p>
+      </div>
+
+      <div class="row g-4" id="menu-items-grid">
+      </div>
+
+      <div id="menu-empty-state" class="text-center py-5 d-none">
+        <div class="bg-blush d-inline-flex p-4 rounded-circle mb-3 fs-2"><i class="bi bi-cup"></i></div>
+        <h3 class="h4">No matching treats found</h3>
+        <p class="text-mocha">Try clearing your search term or switching dietary tags.</p>
+        <button class="btn btn-espresso" onclick="resetMenuFilters()">Show Full Menu</button>
+      </div>
+    </section>
+
+    <section id="page-gallery" class="page-section" aria-labelledby="gallery-page-heading">
+      <div class="text-center max-w-2xl mx-auto mb-4">
+        <span class="badge bg-sage text-espresso rounded-pill px-3 py-2 mb-2">Step Inside Our Space</span>
+        <h1 id="gallery-page-heading" class="display-5 fw-bold">Café Ambiance &amp; Moments</h1>
+        <p class="text-mocha">From sunlit sage-green reading nooks to our pastel terrazzo espresso bar—click any photo to inspect in full lightbox view.</p>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="gallery-filters" role="group" aria-label="Filter gallery photos">
+        <button type="button" class="filter-chip active" data-gallery-cat="All">All Spaces</button>
+        <button type="button" class="filter-chip" data-gallery-cat="Interior">Sunlit Interior</button>
+        <button type="button" class="filter-chip" data-gallery-cat="Coffee Bar">Espresso &amp; Brew Bar</button>
+        <button type="button" class="filter-chip" data-gallery-cat="Pastries">Pastries &amp; Latte Art</button>
+        <button type="button" class="filter-chip" data-gallery-cat="Patio">Garden Patio</button>
+      </div>
+
+      
+      <div class="row g-4" id="gallery-grid">
+      </div>
+    </section>
+
+    <section id="page-guide" class="page-section" aria-labelledby="guide-page-heading">
+      <div class="p-4 p-md-5 rounded-4 bg-lavender border mb-5">
+        <span class="badge bg-white text-espresso rounded-pill px-3 py-2 mb-2">Barista Classroom</span>
+        <h1 id="guide-page-heading" class="display-5 fw-bold mb-2">The Pastel Brew Coffee Guide</h1>
+        <p class="text-mocha mb-0">Explore the four primary coffee bean species and master home brewing techniques with our interactive recipe &amp; extraction guide.</p>
+      </div>
+
+      <div class="mb-5">
+        <h2 class="h2 mb-3">1. Know Your Coffee Beans</h2>
+        <p class="text-mocha mb-4">Every cup starts with the botanical species of the coffee cherry. Compare flavor profiles, caffeine content, and ideal roast levels below.</p>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="cafe-card p-4 h-100 bg-white">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-blush text-espresso rounded-pill">60% Global Production</span>
+                <i class="bi bi-award fs-4 text-mocha"></i>
+              </div>
+              <h3 class="h4 fw-bold">Arabica</h3>
+              <p class="small text-mocha">Grown at high altitudes. Celebrated for delicate sweetness, floral aromatics, and nuanced fruit acidity.</p>
+              <div class="small fw-semibold mb-1">Sweetness &amp; Acidity</div>
+              <div class="flavor-meter mb-2"><div class="flavor-fill bg-blush" style="width: 90%; background-color: #E38B9E;"></div></div>
+              <div class="small fw-semibold mb-1">Caffeine Level</div>
+              <div class="flavor-meter mb-3"><div class="flavor-fill" style="width: 55%; background-color: #93B88D;"></div></div>
+              <div class="small text-mocha"><strong>Best Roast:</strong> Light to Medium</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="cafe-card p-4 h-100 bg-white">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-sage text-espresso rounded-pill">Bold &amp; Crema-Rich</span>
+                <i class="bi bi-lightning-charge fs-4 text-mocha"></i>
+              </div>
+              <h3 class="h4 fw-bold">Robusta</h3>
+              <p class="small text-mocha">Hardy low-altitude beans with nearly double the caffeine of Arabica, delivering dark chocolate and nutty notes.</p>
+              <div class="small fw-semibold mb-1">Body &amp; Crema</div>
+              <div class="flavor-meter mb-2"><div class="flavor-fill" style="width: 92%; background-color: #E38B9E;"></div></div>
+              <div class="small fw-semibold mb-1">Caffeine Level</div>
+              <div class="flavor-meter mb-3"><div class="flavor-fill" style="width: 95%; background-color: #93B88D;"></div></div>
+              <div class="small text-mocha"><strong>Best Roast:</strong> Medium-Dark to Dark</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="cafe-card p-4 h-100 bg-white">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-peach text-espresso rounded-pill">Philippine Heritage</span>
+                <i class="bi bi-gem fs-4 text-mocha"></i>
+              </div>
+              <h3 class="h4 fw-bold">Liberica (Barako)</h3>
+              <p class="small text-mocha">Rare, large asymmetric beans prized in Batangas &amp; Cavite for smoky, woody, and dark jackfruit aromatics.</p>
+              <div class="small fw-semibold mb-1">Aromatic Complexity</div>
+              <div class="flavor-meter mb-2"><div class="flavor-fill" style="width: 88%; background-color: #E38B9E;"></div></div>
+              <div class="small fw-semibold mb-1">Caffeine Level</div>
+              <div class="flavor-meter mb-3"><div class="flavor-fill" style="width: 65%; background-color: #93B88D;"></div></div>
+              <div class="small text-mocha"><strong>Best Roast:</strong> Medium-Dark</div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="cafe-card p-4 h-100 bg-white">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-lavender text-espresso rounded-pill">Tart &amp; Fruity</span>
+                <i class="bi bi-brightness-high fs-4 text-mocha"></i>
+              </div>
+              <h3 class="h4 fw-bold">Excelsa</h3>
+              <p class="small text-mocha">A distinct variety of Liberica offering bright, berry-like tartness paired with a lingering dark roast finish.</p>
+              <div class="small fw-semibold mb-1">Fruity Brightness</div>
+              <div class="flavor-meter mb-2"><div class="flavor-fill" style="width: 85%; background-color: #E38B9E;"></div></div>
+              <div class="small fw-semibold mb-1">Caffeine Level</div>
+              <div class="flavor-meter mb-3"><div class="flavor-fill" style="width: 60%; background-color: #93B88D;"></div></div>
+              <div class="small text-mocha"><strong>Best Roast:</strong> Light-Medium</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h2 mb-3">2. Interactive Brewing Methods Explorer</h2>
+        <p class="text-mocha mb-4">Select a brewing method below to inspect ideal grind size, water temperature, coffee-to-water ratio, and step-by-step instructions.</p>
+
+        <div class="d-flex flex-wrap gap-2 mb-4" id="brew-method-tabs" role="tablist">
+          <button class="filter-chip active" data-brew="pourover">V60 Pour Over</button>
+          <button class="filter-chip" data-brew="espresso">Classic Espresso</button>
+          <button class="filter-chip" data-brew="frenchpress">French Press</button>
+          <button class="filter-chip" data-brew="coldbrew">Slow Cold Brew</button>
+          <button class="filter-chip" data-brew="matcha">Ceremonial Matcha Whisk</button>
+        </div>
+
+        <div class="cafe-card p-4 p-md-5 bg-white" id="brew-method-display">
+        </div>
+      </div>
+    </section>
+
+    <section id="page-about" class="page-section" aria-labelledby="about-page-heading">
+      <div class="row align-items-center g-5 mb-5">
+        <div class="col-lg-6">
+          <img 
+            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" 
+            alt="Baristas pouring latte art side by side at Mellow and Crumb coffee counter"
+            class="img-fluid rounded-4 shadow"
+            onerror="this.src='https://placehold.co/800x600/DCEAD9/3A2E2A?text=Our+Story'"
+          >
+        </div>
+        <div class="col-lg-6">
+          <span class="badge bg-blush text-espresso rounded-pill px-3 py-2 mb-2">Est. 2022 • Quezon City</span>
+          <h1 id="about-page-heading" class="display-5 fw-bold mb-3">Baked with Patience, Brewed with Heart.</h1>
+          <p class="text-mocha">
+            <strong>Mellow &amp; Crumb Café</strong> began as a weekend micro-bakery and pour-over cart fueled by a simple idea: specialty coffee spaces shouldn't feel intimidating or sterile. We designed our café in calming pastel hues—blush clay, sage botanicals, and warm oat wood—so every guest feels at home.
+          </p>
+          <p class="text-mocha mb-4">
+            We partner directly with smallholder coffee farmers in Benguet and Bukidnon alongside organic dairy and oat milk producers to ensure every cup supports sustainable local agriculture.
+          </p>
+
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="p-3 rounded-4 bg-sage">
+                <h3 class="h6 fw-bold mb-1"><i class="bi bi-flower2 me-2"></i>Botanical House Syrups</h3>
+                <p class="small text-mocha mb-0">Made from real lavender buds, pandan leaves, and sun-ripened strawberries.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded-4 bg-lavender">
+                <h3 class="h6 fw-bold mb-1"><i class="bi bi-heart-pulse me-2"></i>Inclusive Menu</h3>
+                <p class="small text-mocha mb-0">Oat, soy, and almond milk available at zero extra charge on signature lattes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 p-md-5 rounded-4 bg-oat border">
+        <div class="text-center mb-4">
+          <h2 class="h2">Meet Our Head Crafters</h2>
+          <p class="text-mocha">The friendly faces behind your morning flat white and flaky kouign-amann.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="cafe-card p-4 text-center h-100">
+              <div class="bg-blush rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 72px; height: 72px; font-size: 1.75rem;">
+                <i class="bi bi-cup-hot"></i>
+              </div>
+              <h3 class="h5 fw-bold mb-1">Clara Mendoza</h3>
+              <div class="small fw-semibold text-mocha mb-2">Founder &amp; Head Roaster</div>
+              <p class="small text-mocha mb-0">Q-Grader certified roaster obsessed with floral washed Arabica and balanced espresso extractions.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="cafe-card p-4 text-center h-100">
+              <div class="bg-sage rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 72px; height: 72px; font-size: 1.75rem;">
+                <i class="bi bi-egg-fried"></i>
+              </div>
+              <h3 class="h5 fw-bold mb-1">Julian Reyes</h3>
+              <div class="small fw-semibold text-mocha mb-2">Executive Pastry Chef</div>
+              <p class="small text-mocha mb-0">Crafts 72-hour laminated croissants, matcha cream puffs, and seasonal fruit tarts every dawn.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="cafe-card p-4 text-center h-100">
+              <div class="bg-lavender rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 72px; height: 72px; font-size: 1.75rem;">
+                <i class="bi bi-stars"></i>
+              </div>
+              <h3 class="h5 fw-bold mb-1">Mina Santos</h3>
+              <div class="small fw-semibold text-mocha mb-2">Lead Barista &amp; Tea Sommelier</div>
+              <p class="small text-mocha mb-0">Creator of our viral Strawberry Matcha Cloud and Lavender Honey Oat Cortado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-contact" class="page-section" aria-labelledby="contact-page-heading">
+      <div class="text-center max-w-2xl mx-auto mb-5">
+        <span class="badge bg-blush text-espresso rounded-pill px-3 py-2 mb-2">We'd Love to Host You</span>
+        <h1 id="contact-page-heading" class="display-5 fw-bold">Visit Mellow &amp; Crumb</h1>
+        <p class="text-mocha">Drop by for a quiet study session, reserve our pastel garden table, or send us a sweet note.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="cafe-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h4 fw-bold mb-0"><i class="bi bi-geo-alt-fill me-2 text-danger"></i>Café Location</h2>
+              <span id="live-open-badge" class="badge rounded-pill px-3 py-2">Checking hours...</span>
+            </div>
+            <p class="text-mocha small mb-3">
+              <strong>Address:</strong> 48 Maginhawa Street, Teachers Village East, Quezon City, Metro Manila 1101
+            </p>
+
+            <div class="rounded-4 overflow-hidden border mb-3" style="height: 260px;">
+              <iframe 
+                title="Map showing Mellow & Crumb Café on Maginhawa Street, Quezon City"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=121.0545%2C14.6415%2C121.0645%2C14.6485&amp;layer=mapnik&amp;marker=14.6450%2C121.0595" 
+                style="width: 100%; height: 100%; border: 0;" 
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <a href="https://maps.google.com/?q=Maginhawa+Street+Quezon+City" target="_blank" rel="noopener noreferrer" class="btn btn-pastel-sage btn-sm">
+                <i class="bi bi-map me-1"></i>Open in Google Maps
+              </a>
+              <a href="tel:+63281234567" class="btn btn-outline-dark btn-sm rounded-pill">
+                <i class="bi bi-telephone me-1"></i>(02) 8123-4567
+              </a>
+              <a href="mailto:hello@mellowandcrumb.ph" class="btn btn-outline-dark btn-sm rounded-pill">
+                <i class="bi bi-envelope me-1"></i>hello@mellowandcrumb.ph
+              </a>
+            </div>
+          </div>
+
+          <div class="cafe-card p-4 bg-oat">
+            <h3 class="h5 fw-bold mb-3"><i class="bi bi-clock me-2"></i>Opening Hours</h3>
+            <table class="table table-borderless table-sm mb-0 text-espresso">
+              <tbody>
+                <tr class="border-bottom border-dark border-opacity-10">
+                  <td class="fw-semibold py-2">Monday – Thursday</td>
+                  <td class="text-end py-2">7:00 AM – 9:00 PM</td>
+                </tr>
+                <tr class="border-bottom border-dark border-opacity-10">
+                  <td class="fw-semibold py-2">Friday – Saturday</td>
+                  <td class="text-end py-2">7:00 AM – 10:30 PM</td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold py-2">Sunday</td>
+                  <td class="text-end py-2">8:00 AM – 8:00 PM</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="cafe-card p-4 p-md-5 h-100">
+            <h2 class="h4 fw-bold mb-2">Send a Message or Reserve a Table</h2>
+            <p class="small text-mocha mb-4">Planning a birthday brunch, study group table, or custom pastry box? Let us know below.</p>
+
+            <form id="contact-form" novalidate>
+              <div class="mb-3">
+                <label for="contact-name" class="form-label small fw-bold">Your Full Name *</label>
+                <input type="text" class="form-control form-control-pastel" id="contact-name" placeholder="e.g. Camille Dela Cruz" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label for="contact-email" class="form-label small fw-bold">Email Address *</label>
+                  <input type="email" class="form-control form-control-pastel" id="contact-email" placeholder="camille@example.com" required>
+                  <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+                <div class="col-sm-6">
+                  <label for="contact-topic" class="form-label small fw-bold">Inquiry Type</label>
+                  <select class="form-select form-select-pastel" id="contact-topic">
+                    <option value="Table Reservation">Cozy Table Reservation</option>
+                    <option value="Custom Pastry Box">Custom Pastry Box Order</option>
+                    <option value="Private Event">Small Event / Study Group</option>
+                    <option value="General Feedback">General Question</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="contact-date" class="form-label small fw-bold">Preferred Visit Date (Optional)</label>
+                <input type="date" class="form-control form-control-pastel" id="contact-date">
+              </div>
+
+              <div class="mb-4">
+                <label for="contact-message" class="form-label small fw-bold">Message or Dietary Notes *</label>
+                <textarea class="form-control form-control-pastel" id="contact-message" rows="4" placeholder="Tell us guest count, favorite drinks, or any questions..." required></textarea>
+                <div class="invalid-feedback">Please write a short message.</div>
+              </div>
+
+              <button type="submit" class="btn btn-espresso w-100 py-3">
+                <i class="bi bi-send-heart me-2"></i>Send Inquiry to Café
+              </button>
+            </form>
+
+            <div id="contact-success-box" class="alert bg-sage text-espresso border rounded-4 mt-4 d-none" role="alert">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill fs-3 text-success"></i>
+                <div>
+                  <h4 class="h6 fw-bold mb-1">Thank you, <span id="confirm-guest-name">Guest</span>!</h4>
+                  <p class="small mb-2">We've received your message and will reply to <strong id="confirm-guest-email"></strong> within 2 hours during café hours.</p>
+                  <button type="button" class="btn btn-sm btn-outline-dark rounded-pill" onclick="resetContactForm()">Send Another Note</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-4 border-top d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <span class="small fw-bold text-mocha">Follow Our Daily Bakes:</span>
+              <div class="d-flex gap-2">
+                <a href="#contact" onclick="showToast('Opening @mellowandcrumb on Instagram!')" class="btn btn-pastel-blush btn-sm"><i class="bi bi-instagram me-1"></i>Instagram</a>
+                <a href="#contact" onclick="showToast('Opening Mellow & Crumb on TikTok!')" class="btn btn-pastel-sage btn-sm"><i class="bi bi-tiktok me-1"></i>TikTok</a>
+                <a href="#contact" onclick="showToast('Opening Mellow & Crumb on Facebook!')" class="btn btn-outline-dark btn-sm rounded-pill"><i class="bi bi-facebook me-1"></i>Facebook</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal fade" id="galleryLightboxModal" tabindex="-1" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 overflow-hidden bg-vanilla">
+        <div class="modal-header border-0 bg-oat px-4 py-3">
+          <div>
+            <span class="badge bg-blush text-espresso rounded-pill mb-1" id="lightboxCategory">Interior</span>
+            <h2 class="modal-title h5 fw-bold" id="lightboxTitle">Café Space</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close lightbox"></button>
+        </div>
+        <div class="modal-body p-0 bg-dark position-relative text-center">
+          <img id="lightboxImage" src="" alt="" class="img-fluid w-100" style="max-height: 65vh; object-fit: contain;">
+          
+          <button type="button" id="lightboxPrevBtn" class="btn btn-light rounded-circle position-absolute top-50 start-0 translate-middle-y ms-3 shadow" aria-label="Previous photo">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <button type="button" id="lightboxNextBtn" class="btn btn-light rounded-circle position-absolute top-50 end-0 translate-middle-y me-3 shadow" aria-label="Next photo">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+        <div class="modal-footer border-0 bg-vanilla px-4 py-3 justify-content-between">
+          <p class="small text-mocha mb-0" id="lightboxCaption">Photo description</p>
+          <span class="small fw-bold text-espresso" id="lightboxCounter">1 / 6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-end bg-vanilla" tabindex="-1" id="orderEstimatorOffcanvas" aria-labelledby="orderEstimatorLabel">
+    <div class="offcanvas-header bg-blush border-bottom">
+      <h2 class="offcanvas-title h5 fw-bold" id="orderEstimatorLabel">
+        <i class="bi bi-bag-heart-fill me-2"></i>Pre-Visit Order Tally
+      </h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close order tally"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <p class="small text-mocha">Add drinks and pastries from our menu to estimate your café visit total.</p>
+
+      <div id="tray-items-container" class="flex-grow-1 overflow-auto pe-1">
+      </div>
+
+      <div class="p-3 rounded-4 bg-sage my-3">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" id="tumblerDiscountSwitch">
+          <label class="form-check-label small fw-bold text-espresso" for="tumblerDiscountSwitch">
+            Bringing Own Tumbler (-₱20 off)
+          </label>
+        </div>
+      </div>
+
+      <div class="border-top pt-3">
+        <div class="d-flex justify-content-between small text-mocha mb-1">
+          <span>Subtotal</span>
+          <span id="tray-subtotal">₱0</span>
+        </div>
+        <div class="d-flex justify-content-between small text-success mb-2" id="tray-discount-row" style="display: none !important;">
+          <span>Eco-Tumbler Discount</span>
+          <span>-₱20</span>
+        </div>
+        <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+          <span>Estimated Total</span>
+          <span id="tray-total">₱0</span>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-dark rounded-pill btn-sm flex-fill" onclick="clearOrderTray()">Clear</button>
+          <button type="button" class="btn btn-espresso btn-sm flex-fill" data-bs-dismiss="offcanvas" onclick="navigateTo('contact')">Reserve &amp; Visit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" style="z-index: 1080;">
+    <div id="cafeToast" class="toast align-items-center text-bg-dark border-0 rounded-pill px-3" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body small fw-semibold" id="cafeToastMessage">Added to your order tally!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-pastel py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="brand-logo-badge"><i class="bi bi-cup-hot-fill"></i></span>
+            <span class="font-serif fs-4 fw-bold">Mellow &amp; Crumb Café</span>
+          </div>
+          <p class="small text-mocha mb-3">
+            A cozy pastel coffee house and small-batch bakery dedicated to ethical beans, plant-friendly milk alternatives, and unhurried mornings.
+          </p>
+          <div class="small text-mocha">
+            <i class="bi bi-geo-alt me-1"></i> 48 Maginhawa St., Quezon City
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h3 class="h6 fw-bold mb-3">Explore</h3>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="#home" data-route="home" class="text-decoration-none text-mocha">Home</a></li>
+            <li><a href="#menu" data-route="menu" class="text-decoration-none text-mocha">Menu &amp; Calculator</a></li>
+            <li><a href="#gallery" data-route="gallery" class="text-decoration-none text-mocha">Ambiance Gallery</a></li>
+            <li><a href="#guide" data-route="guide" class="text-decoration-none text-mocha">Coffee Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h3 class="h6 fw-bold mb-3">Visit &amp; Story</h3>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="#about" data-route="about" class="text-decoration-none text-mocha">Our Story &amp; Team</a></li>
+            <li><a href="#contact" data-route="contact" class="text-decoration-none text-mocha">Location &amp; Hours</a></li>
+            <li><a href="#contact" data-route="contact" class="text-decoration-none text-mocha">Book a Table</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h3 class="h6 fw-bold mb-3">Daily Hours</h3>
+          <p class="small text-mocha mb-1">Mon – Thu: 7:00 AM – 9:00 PM</p>
+          <p class="small text-mocha mb-1">Fri – Sat: 7:00 AM – 10:30 PM</p>
+          <p class="small text-mocha mb-0">Sun: 8:00 AM – 8:00 PM</p>
+        </div>
+      </div>
+
+      <div class="border-top border-dark border-opacity-10 mt-4 pt-4 d-flex flex-column sm-flex-row justify-content-between align-items-center gap-2 small text-mocha">
+        <div>copyrighted by alfred cyprian c. leyso pogi</div>
+        <div>made by Alfred Cyprian C. Leyso - CS-101</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <script>
+  
+    const MENU_ITEMS = [
+      {
+        id: 1,
+        name: "Rosewater Vanilla Oat Latte",
+        category: "Coffee",
+        price: 185,
+        featured: true,
+        tags: ["Hot", "Dairy-Free"],
+        description: "Double-shot Benguet espresso, steamed barista oat milk, and house-distilled organic rosewater vanilla syrup.",
+        image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        name: "Iced Strawberry Matcha Cloud",
+        category: "Non-Coffee",
+        price: 195,
+        featured: true,
+        tags: ["Cold", "Dairy-Free"],
+        description: "Uji ceremonial matcha whisked over oat milk and house-made crushed strawberry compote.",
+        image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        name: "Pistachio Raspberry Croissant",
+        category: "Pastries",
+        price: 165,
+        featured: true,
+        tags: [],
+        description: "72-hour fermented flaky French butter croissant filled with roasted pistachio frangipane and tart raspberry glaze.",
+        image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        name: "Lavender Honey Flat White",
+        category: "Coffee",
+        price: 175,
+        featured: false,
+        tags: ["Hot"],
+        description: "Velvety micro-foam poured over rich espresso infused with culinary lavender and wildflower honey.",
+        image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 5,
+        name: "Iced Spanish Oat Cortado",
+        category: "Coffee",
+        price: 170,
+        featured: false,
+        tags: ["Cold", "Dairy-Free"],
+        description: "Bold double ristretto sweetened with coconut-oat condensed milk over crystal ice.",
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 6,
+        name: "Yuzu Elderflower Sparkling Tonic",
+        category: "Non-Coffee",
+        price: 155,
+        featured: false,
+        tags: ["Cold", "Dairy-Free"],
+        description: "Bright Japanese yuzu citrus and floral elderflower cordial topped with chilled sparkling spring water.",
+        image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 7,
+        name: "Hot Valrhona Pastel Mocha",
+        category: "Coffee",
+        price: 190,
+        featured: false,
+        tags: ["Hot"],
+        description: "Single-origin dark chocolate melted into espresso and silky steamed milk, dusted with raspberry cocoa.",
+        image: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 8,
+        name: "Blueberry Earl Grey Chiffon Slice",
+        category: "Pastries",
+        price: 180,
+        featured: false,
+        tags: [],
+        description: "Airy bergamot tea sponge layered with lightly sweetened mascarpone cream and fresh blueberries.",
+        image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 9,
+        name: "Warm Hojicha Roasted Tea Latte",
+        category: "Non-Coffee",
+        price: 175,
+        featured: false,
+        tags: ["Hot", "Dairy-Free"],
+        description: "Toasty, caramel-noted Kyoto roasted green tea whisked with creamy barista soy or oat milk.",
+        image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 10,
+        name: "Vegan Peach Cardamom Galette",
+        category: "Pastries",
+        price: 160,
+        featured: false,
+        tags: ["Dairy-Free"],
+        description: "Rustic olive-oil shortcrust pastry baked with caramelized yellow peaches and aromatic green cardamom.",
+        image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 11,
+        name: "Cold Brew Peach Vanilla Float",
+        category: "Coffee",
+        price: 185,
+        featured: false,
+        tags: ["Cold", "Dairy-Free"],
+        description: "18-hour slow-steeped Bukidnon cold brew topped with whipped oat vanilla foam and peach nectar.",
+        image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 12,
+        name: "Salted Honey Butter Brioche",
+        category: "Pastries",
+        price: 140,
+        featured: false,
+        tags: [],
+        description: "Pillow-soft golden brioche bun brushed with wildflower honey butter and flaky sea salt.",
+        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    const GALLERY_PHOTOS = [
+      {
+        id: 1,
+        title: "Sunlit Pastel Reading Corner",
+        category: "Interior",
+        caption: "Soft blush banquettes, natural oak tables, and abundant morning light for quiet reading or remote work.",
+        image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: 2,
+        title: "La Marzocco Espresso Station",
+        category: "Coffee Bar",
+        caption: "Our custom pastel-accented espresso bar where every shot is dialed in to the gram.",
+        image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: 3,
+        title: "Morning Laminated Pastry Display",
+        category: "Pastries",
+        caption: "Freshly baked croissants, fruit danishes, and chiffon slices straight from our deck ovens at 7 AM.",
+        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: 4,
+        title: "Sage Courtyard Garden Patio",
+        category: "Patio",
+        caption: "Pet-friendly outdoor seating shaded by olive trees and blooming potted herbs.",
+        image: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: 5,
+        title: "Ceremonial Matcha Whisking",
+        category: "Coffee Bar",
+        caption: "Hand-whisked first-harvest Uji matcha prepared to order with bamboo chasen whisks.",
+        image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: 6,
+        title: "Tulip Latte Art & Tart Pairing",
+        category: "Pastries",
+        caption: "Silky oat milk micro-foam paired with our signature seasonal berry tartlet.",
+        image: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=80"
+      }
+    ];
+
+    const BREW_METHODS = {
+      pourover: {
+        title: "V60 Pour Over",
+        badge: "Clean, Floral & Tea-Like",
+        grind: "Medium-Fine (Table Salt)",
+        temp: "93°C – 95°C",
+        ratio: "1:16 (15g coffee : 240g water)",
+        time: "2:30 – 3:00 mins",
+        description: "Ideal for washed single-origin Arabica beans. Paper filtration highlights delicate floral, citrus, and stone-fruit tasting notes.",
+        steps: [
+          "Rinse paper filter with hot water to remove paper taste and warm your server.",
+          "Add 15g medium-fine ground coffee and gently shake to level the bed.",
+          "Bloom: Pour 45g water in circles and wait 40 seconds for CO₂ release.",
+          "Pour remaining water in two slow concentric stages until reaching 240g total.",
+          "Swirl gently and let drawdown finish around 2 minutes 45 seconds."
+        ]
+      },
+      espresso: {
+        title: "Classic Double Espresso",
+        badge: "Syrupy, Rich & Intense",
+        grind: "Extra Fine (Powdered Sugar)",
+        temp: "92°C – 94°C",
+        ratio: "1:2 (18g dose : 36g yield)",
+        time: "25 – 30 seconds",
+        description: "High-pressure 9-bar extraction that forms the velvety heart of our Rosewater Lattes and Cortados.",
+        steps: [
+          "Grind 18g of fresh specialty espresso blend into a clean, dry portafilter basket.",
+          "Distribute grounds evenly and tamp firmly with 15kg of level pressure.",
+          "Flush group head briefly, lock portafilter, and start extraction immediately.",
+          "Look for a warm tiger-striped honey flow yielding 36g in ~28 seconds.",
+          "Enjoy straight or fold into steamed oat or dairy micro-foam."
+        ]
+      },
+      frenchpress: {
+        title: "French Press Immersion",
+        badge: "Full-Bodied & Comforting",
+        grind: "Coarse (Sea Salt)",
+        temp: "94°C",
+        ratio: "1:15 (20g coffee : 300g water)",
+        time: "4:00 minutes",
+        description: "Full-immersion brewing retains natural coffee oils, creating a rich, cozy cup ideal for medium-dark roasts.",
+        steps: [
+          "Pre-warm the glass carafe with hot water, then discard.",
+          "Add 20g coarsely ground coffee and pour 300g hot water evenly over grounds.",
+          "Place lid on top without plunging and let steep undisturbed for 4 minutes.",
+          "Stir the top crust gently with a spoon and skim off foam.",
+          "Press plunger slowly down and decant immediately so it doesn't over-extract."
+        ]
+      },
+      coldbrew: {
+        title: "18-Hour Slow Cold Brew",
+        badge: "Smooth, Low-Acid & Sweet",
+        grind: "Extra Coarse",
+        temp: "Room Temp / Chilled (4°C)",
+        ratio: "1:8 Concentrate (60g : 480g water)",
+        time: "16 – 18 hours",
+        description: "Brewed without heat, yielding a naturally chocolatey, low-acidity concentrate that shines over ice.",
+        steps: [
+          "Combine 60g extra-coarse grounds with 480g filtered cold water in a glass jar.",
+          "Stir thoroughly so all coffee grounds are saturated.",
+          "Cover and steep in the refrigerator for 16 to 18 hours.",
+          "Strain through a fine mesh sieve lined with a paper filter.",
+          "Dilute 1:1 with cold water or oat milk over ice cubes."
+        ]
+      },
+      matcha: {
+        title: "Ceremonial Matcha Whisk (Usucha)",
+        badge: "Umami, Creamy & Vibrant",
+        grind: "Stone-Milled Micro-Powder",
+        temp: "75°C – 80°C (Never Boiling)",
+        ratio: "3g Matcha : 40ml Water + 140ml Milk",
+        time: "45 seconds whisking",
+        description: "First-harvest shade-grown Japanese green tea whisked with a bamboo chasen for a velvety, lump-free micro-foam.",
+        steps: [
+          "Sift 3g ceremonial matcha into a warm ceramic chawan (matcha bowl).",
+          "Add 40ml of 78°C water (boiling water scorches the tea leaves).",
+          "Whisk briskly in a 'W' or 'M' motion using a bamboo whisk for 30–40 seconds.",
+          "Once a jade-green micro-foam forms, pour gently over chilled oat milk or warm milk."
+        ]
+      }
+    };
+
+    let currentRoute = 'home';
+    let menuFilters = {
+      search: '',
+      category: 'All',
+      tag: 'All',
+      sort: 'featured'
+    };
+    let galleryCategory = 'All';
+    let filteredGalleryList = [...GALLERY_PHOTOS];
+    let currentLightboxIndex = 0;
+    let orderTray = [];
+
+    function navigateTo(route) {
+      const validRoutes = ['home', 'menu', 'gallery', 'guide', 'about', 'contact'];
+      if (!validRoutes.includes(route)) route = 'home';
+
+      currentRoute = route;
+
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      const targetSection = document.getElementById(`page-${route}`);
+      if (targetSection) targetSection.classList.add('active');
+
+      document.querySelectorAll('.nav-link-custom').forEach(link => {
+        link.classList.toggle('active', link.dataset.route === route);
+      });
+
+      const navbarCollapse = document.getElementById('mainNavbar');
+      if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+        const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+        if (bsCollapse) bsCollapse.hide();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-route]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateTo(el.dataset.route);
+      });
+    });
+
+    function getTagBadgeHTML(tag) {
+      if (tag === 'Hot') return `<span class="tag-pill tag-hot"><i class="bi bi-fire"></i>Hot</span>`;
+      if (tag === 'Cold') return `<span class="tag-pill tag-cold"><i class="bi bi-snow"></i>Cold</span>`;
+      if (tag === 'Dairy-Free') return `<span class="tag-pill tag-df"><i class="bi bi-leaf"></i>Dairy-Free</span>`;
+      return '';
+    }
+
+    function createMenuCardHTML(item) {
+      const tagsHTML = item.tags.map(getTagBadgeHTML).join('');
+      return `
+        <div class="col-sm-6 col-lg-4">
+          <article class="cafe-card h-100 d-flex flex-column">
+            <div class="card-img-wrapper">
+              <img 
+                src="${item.image}" 
+                alt="${item.name} - ${item.description}" 
+                loading="lazy"
+                onerror="this.src='https://placehold.co/600x450/FADCE2/3A2E2A?text=${encodeURIComponent(item.name)}'"
+              >
+              <span class="badge bg-white text-espresso rounded-pill position-absolute top-0 end-0 m-3 shadow-sm fw-bold">
+                ₱${item.price}
+              </span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="tag-pill tag-category">${item.category}</span>
+                ${tagsHTML}
+              </div>
+              <h3 class="h5 fw-bold mb-2">${item.name}</h3>
+              <p class="small text-mocha flex-grow-1 mb-3">${item.description}</p>
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                <span class="fw-bold fs-5 text-espresso">₱${item.price}</span>
+                <button type="button" class="btn btn-pastel-blush btn-sm px-3" onclick="addToOrderTray(${item.id})">
+                  <i class="bi bi-plus-lg me-1"></i>Add to Tally
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    function renderHomeSignatures() {
+      const grid = document.getElementById('home-signature-grid');
+      if (!grid) return;
+      const featured = MENU_ITEMS.filter(item => item.featured);
+      grid.innerHTML = featured.map(createMenuCardHTML).join('');
+    }
+
+    function renderMenuGrid() {
+      const grid = document.getElementById('menu-items-grid');
+      const emptyState = document.getElementById('menu-empty-state');
+      const countLabel = document.getElementById('menu-results-count');
+      if (!grid) return;
+
+      // Filter items
+      let filtered = MENU_ITEMS.filter(item => {
+        const matchesCategory = menuFilters.category === 'All' || item.category === menuFilters.category;
+        const matchesTag = menuFilters.tag === 'All' || item.tags.includes(menuFilters.tag);
+        const q = menuFilters.search.trim().toLowerCase();
+        const matchesSearch = !q || 
+          item.name.toLowerCase().includes(q) || 
+          item.description.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCategory && matchesTag && matchesSearch;
+      });
+
+      if (menuFilters.sort === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (menuFilters.sort === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (menuFilters.sort === 'name-asc') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      countLabel.textContent = `Showing ${filtered.length} of ${MENU_ITEMS.length} handcrafted items`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('d-none');
+      } else {
+        emptyState.classList.add('d-none');
+        grid.innerHTML = filtered.map(createMenuCardHTML).join('');
+      }
+    }
+
+    function resetMenuFilters() {
+      menuFilters = { search: '', category: 'All', tag: 'All', sort: 'featured' };
+      document.getElementById('menu-search').value = '';
+      document.getElementById('menu-sort').value = 'featured';
+      document.querySelectorAll('#category-filters .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.category === 'All');
+      });
+      document.querySelectorAll('#tag-filters .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tag === 'All');
+      });
+      renderMenuGrid();
+    }
+
+    document.getElementById('menu-search').addEventListener('input', (e) => {
+      menuFilters.search = e.target.value;
+      renderMenuGrid();
+    });
+
+    document.getElementById('menu-sort').addEventListener('change', (e) => {
+      menuFilters.sort = e.target.value;
+      renderMenuGrid();
+    });
+
+    document.querySelectorAll('#category-filters .filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#category-filters .filter-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        menuFilters.category = btn.dataset.category;
+        renderMenuGrid();
+      });
+    });
+
+    document.querySelectorAll('#tag-filters .filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tag-filters .filter-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        menuFilters.tag = btn.dataset.tag;
+        renderMenuGrid();
+      });
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', resetMenuFilters);
+
+    function addToOrderTray(itemId) {
+      const item = MENU_ITEMS.find(m => m.id === itemId);
+      if (!item) return;
+
+      const existing = orderTray.find(t => t.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        orderTray.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      }
+      updateOrderTrayUI();
+      showToast(`Added "${item.name}" to Order Tally`);
+    }
+
+    function addPromoBundle(name, price) {
+      const bundleId = 'promo-' + name.replace(/\s+/g, '-').toLowerCase();
+      const existing = orderTray.find(t => t.id === bundleId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        orderTray.push({ id: bundleId, name: name + ' (Promo)', price: price, qty: 1 });
+      }
+      updateOrderTrayUI();
+      showToast(`Added "${name}" bundle to Order Tally`);
+    }
+
+    function changeTrayQty(index, delta) {
+      if (!orderTray[index]) return;
+      orderTray[index].qty += delta;
+      if (orderTray[index].qty <= 0) {
+        orderTray.splice(index, 1);
+      }
+      updateOrderTrayUI();
+    }
+
+    function clearOrderTray() {
+      orderTray = [];
+      document.getElementById('tumblerDiscountSwitch').checked = false;
+      updateOrderTrayUI();
+    }
+
+    function updateOrderTrayUI() {
+      const container = document.getElementById('tray-items-container');
+      const navCount = document.getElementById('nav-tray-count');
+      const menuCount = document.getElementById('menu-header-count');
+      const subtotalEl = document.getElementById('tray-subtotal');
+      const totalEl = document.getElementById('tray-total');
+      const discountRow = document.getElementById('tray-discount-row');
+      const hasTumblerDiscount = document.getElementById('tumblerDiscountSwitch').checked;
+
+      const totalItems = orderTray.reduce((sum, i) => sum + i.qty, 0);
+      navCount.textContent = totalItems;
+      if (menuCount) menuCount.textContent = totalItems;
+
+      if (orderTray.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-5 text-mocha">
+            <i class="bi bi-cup-straw fs-1 d-block mb-2 opacity-50"></i>
+            <p class="small mb-0">Your order tally is empty.<br>Tap "Add to Tally" on any drink or pastry!</p>
+          </div>
+        `;
+        subtotalEl.textContent = '₱0';
+        totalEl.textContent = '₱0';
+        discountRow.style.setProperty('display', 'none', 'important');
+        return;
+      }
+
+      container.innerHTML = orderTray.map((item, idx) => `
+        <div class="d-flex justify-content-between align-items-center bg-white p-3 rounded-4 border mb-2">
+          <div class="pe-2">
+            <div class="fw-bold small">${item.name}</div>
+            <div class="text-mocha small">₱${item.price} each</div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button type="button" class="btn btn-sm btn-outline-dark rounded-circle" style="width:28px;height:28px;padding:0;" onclick="changeTrayQty(${idx}, -1)" aria-label="Decrease quantity">-</button>
+            <span class="fw-bold small">${item.qty}</span>
+            <button type="button" class="btn btn-sm btn-outline-dark rounded-circle" style="width:28px;height:28px;padding:0;" onclick="changeTrayQty(${idx}, 1)" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const subtotal = orderTray.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const discount = (hasTumblerDiscount && subtotal > 0) ? 20 : 0;
+      const finalTotal = Math.max(0, subtotal - discount);
+
+      subtotalEl.textContent = `₱${subtotal}`;
+      totalEl.textContent = `₱${finalTotal}`;
+
+      if (discount > 0) {
+        discountRow.style.setProperty('display', 'flex', 'important');
+      } else {
+        discountRow.style.setProperty('display', 'none', 'important');
+      }
+    }
+
+    document.getElementById('tumblerDiscountSwitch').addEventListener('change', updateOrderTrayUI);
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+
+      filteredGalleryList = galleryCategory === 'All'
+        ? [...GALLERY_PHOTOS]
+        : GALLERY_PHOTOS.filter(p => p.category === galleryCategory);
+
+      grid.innerHTML = filteredGalleryList.map((photo, index) => `
+        <div class="col-sm-6 col-lg-4">
+          <div class="gallery-item" role="button" tabindex="0" onclick="openLightbox(${index})" onkeydown="if(event.key==='Enter') openLightbox(${index})" aria-label="Open photo: ${photo.title}">
+            <img 
+              src="${photo.image}" 
+              alt="${photo.title} - ${photo.caption}" 
+              loading="lazy"
+              onerror="this.src='https://placehold.co/800x600/DCEAD9/3A2E2A?text=${encodeURIComponent(photo.title)}'"
+            >
+            <div class="gallery-overlay">
+              <span class="badge bg-blush text-espresso rounded-pill align-self-start mb-2">${photo.category}</span>
+              <h3 class="h5 fw-bold text-white mb-1">${photo.title}</h3>
+              <p class="small text-white-50 mb-0 text-truncate">${photo.caption}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('#gallery-filters .filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#gallery-filters .filter-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        galleryCategory = btn.dataset.galleryCat;
+        renderGallery();
+      });
+    });
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightboxContent();
+      const modalEl = document.getElementById('galleryLightboxModal');
+      const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+      modal.show();
+    }
+
+    function updateLightboxContent() {
+      const photo = filteredGalleryList[currentLightboxIndex];
+      if (!photo) return;
+      document.getElementById('lightboxCategory').textContent = photo.category;
+      document.getElementById('lightboxTitle').textContent = photo.title;
+      const imgEl = document.getElementById('lightboxImage');
+      imgEl.src = photo.image;
+      imgEl.alt = `${photo.title} - ${photo.caption}`;
+      document.getElementById('lightboxCaption').textContent = photo.caption;
+      document.getElementById('lightboxCounter').textContent = `${currentLightboxIndex + 1} / ${filteredGalleryList.length}`;
+    }
+
+    document.getElementById('lightboxPrevBtn').addEventListener('click', () => {
+      currentLightboxIndex = (currentLightboxIndex - 1 + filteredGalleryList.length) % filteredGalleryList.length;
+      updateLightboxContent();
+    });
+
+    document.getElementById('lightboxNextBtn').addEventListener('click', () => {
+      currentLightboxIndex = (currentLightboxIndex + 1) % filteredGalleryList.length;
+      updateLightboxContent();
+    });
+
+    function renderBrewMethod(methodKey) {
+      const data = BREW_METHODS[methodKey];
+      const container = document.getElementById('brew-method-display');
+      if (!data || !container) return;
+
+      container.innerHTML = `
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5">
+            <span class="badge bg-sage text-espresso rounded-pill px-3 py-2 mb-2">${data.badge}</span>
+            <h3 class="h2 fw-bold mb-2">${data.title}</h3>
+            <p class="text-mocha mb-4">${data.description}</p>
+
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="p-3 rounded-4 bg-oat">
+                  <div class="small text-mocha fw-semibold">Grind Size</div>
+                  <div class="fw-bold small">${data.grind}</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-4 bg-blush">
+                  <div class="small text-mocha fw-semibold">Water Temp</div>
+                  <div class="fw-bold small">${data.temp}</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-4 bg-lavender">
+                  <div class="small text-mocha fw-semibold">Brew Ratio</div>
+                  <div class="fw-bold small">${data.ratio}</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-4 bg-peach">
+                  <div class="small text-mocha fw-semibold">Total Time</div>
+                  <div class="fw-bold small">${data.time}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="p-4 rounded-4 bg-vanilla border">
+              <h4 class="h5 fw-bold mb-3"><i class="bi bi-list-ol me-2"></i>Step-by-Step Barista Method</h4>
+              <ol class="mb-0 ps-3 d-flex flex-column gap-2 text-espresso">
+                ${data.steps.map(step => `<li class="ps-1">${step}</li>`).join('')}
+              </ol>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('#brew-method-tabs .filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#brew-method-tabs .filter-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderBrewMethod(btn.dataset.brew);
+      });
+    });
+
+    function updateLiveOpenStatus() {
+      const badge = document.getElementById('live-open-badge');
+      if (!badge) return;
+
+      const now = new Date();
+      const day = now.getDay(); // 0 = Sun, 1..4 = Mon-Thu, 5..6 = Fri-Sat
+      const hour = now.getHours() + now.getMinutes() / 60;
+
+      let isOpen = false;
+      if (day === 0) {
+        isOpen = hour >= 8 && hour < 20;
+      } else if (day >= 1 && day <= 4) {
+        isOpen = hour >= 7 && hour < 21;
+      } else {
+        isOpen = hour >= 7 && hour < 22.5;
+      }
+
+      if (isOpen) {
+        badge.className = 'badge rounded-pill px-3 py-2 bg-sage text-espresso border';
+        badge.innerHTML = '<i class="bi bi-circle-fill text-success me-1" style="font-size:0.6rem;"></i> Open Now';
+      } else {
+        badge.className = 'badge rounded-pill px-3 py-2 bg-blush text-espresso border';
+        badge.innerHTML = '<i class="bi bi-moon-stars-fill me-1"></i> Closed • Opens 7:00 AM';
+      }
+    }
+
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!contactForm.checkValidity()) {
+          contactForm.classList.add('was-validated');
+          return;
+        }
+
+        const guestName = document.getElementById('contact-name').value.trim();
+        const guestEmail = document.getElementById('contact-email').value.trim();
+
+        document.getElementById('confirm-guest-name').textContent = guestName;
+        document.getElementById('confirm-guest-email').textContent = guestEmail;
+
+        contactForm.classList.add('d-none');
+        document.getElementById('contact-success-box').classList.remove('d-none');
+        showToast('Inquiry sent to Mellow & Crumb Café!');
+      });
+    }
+
+    function resetContactForm() {
+      contactForm.reset();
+      contactForm.classList.remove('was-validated', 'd-none');
+      document.getElementById('contact-success-box').classList.add('d-none');
+    }
+
+    function showToast(message) {
+      const toastEl = document.getElementById('cafeToast');
+      const msgEl = document.getElementById('cafeToastMessage');
+      if (!toastEl || !msgEl) return;
+      msgEl.textContent = message;
+      const toast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 2400 });
+      toast.show();
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHomeSignatures();
+      renderMenuGrid();
+      renderGallery();
+      renderBrewMethod('pourover');
+      updateOrderTrayUI();
+      updateLiveOpenStatus();
+    });
+  </script>
+</body>
+</html>
